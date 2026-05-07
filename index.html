@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Naresh Chandani | Customer Success & Technical Account Management</title>
+  <meta name="description" content="Naresh Chandani — 14+ years in enterprise telecom and cloud customer success. Based in Dubai, UAE. Open to TAM and CSE roles globally."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    /* ── CSS Variables ───────────────────────────────── */
+    :root {
+      --navy:       #0a0f1e;
+      --navy-mid:   #111827;
+      --navy-light: #1a2540;
+      --gold:       #c9a84c;
+      --gold-light: #e2c97e;
+      --gold-glow:  rgba(201,168,76,0.15);
+      --white:      #f5f5f0;
+      --muted:      #8a9bb5;
+      --card-bg:    rgba(255,255,255,0.04);
+      --border:     rgba(201,168,76,0.2);
+    }
+
+    /* ── Reset ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise texture overlay ───────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── Navigation ──────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── Hero ────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 8rem 4rem 4rem;
+      overflow: hidden;
+    }
+
+    /* Radial glow behind hero text */
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: 30%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px; height: 500px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Animated grid lines */
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      text-align: center;
+      animation: fadeUp 1s ease both;
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 0.35rem 1.2rem;
+      border: 1px solid var(--gold);
+      border-radius: 2rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.8rem;
+      animation: fadeUp 1s 0.1s ease both;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      margin-bottom: 1rem;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+    .hero-name span { color: var(--gold); }
+    .hero-tagline {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 1s 0.4s ease both;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      background: var(--gold);
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 0.3rem;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      border: 1px solid var(--border);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border-radius: 0.3rem;
+      transition: border-color 0.3s, color 0.3s, transform 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    /* Stats row */
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+      animation: fadeUp 1s 0.5s ease both;
+    }
+    .stat-item { text-align: center; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── Section Wrapper ─────────────────────────────── */
+    section { position: relative; z-index: 1; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+    .section-pad { padding: 6rem 0; }
+
+    .section-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .section-divider {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      margin-bottom: 3rem;
+      border-radius: 2px;
+    }
+
+    /* ── About ───────────────────────────────────────── */
+    #about { background: var(--navy-mid); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      font-size: 0.97rem;
+    }
+    .about-text p strong { color: var(--white); font-weight: 600; }
+    .about-highlights { display: flex; flex-direction: column; gap: 1rem; }
+    .highlight-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .highlight-card:hover {
+      border-color: var(--gold);
+      background: var(--gold-glow);
+    }
+    .highlight-icon {
+      width: 42px; height: 42px;
+      background: var(--gold-glow);
+      border: 1px solid var(--gold);
+      border-radius: 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .highlight-text strong {
+      display: block;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .highlight-text span {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* ── Experience ──────────────────────────────────── */
+    #experience { background: var(--navy); }
+    .timeline { position: relative; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px; bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    .timeline-item {
+      padding-left: 2.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .timeline-item.visible { opacity: 1; transform: translateX(0); }
+    .timeline-dot {
+      position: absolute;
+      left: -5px; top: 8px;
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+    }
+    .timeline-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .timeline-company {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .timeline-period {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      background: var(--gold-glow);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.7rem;
+      border-radius: 2rem;
+    }
+    .timeline-role {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+      font-weight: 400;
+    }
+    .timeline-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .timeline-bullets li {
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-left: 1rem;
+      position: relative;
+    }
+    .timeline-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 0.7rem;
+      top: 0.15em;
+    }
+
+    /* ── Skills ──────────────────────────────────────── */
+    #skills { background: var(--navy-mid); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      padding: 1.5rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .skill-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .skill-card-title {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 600;
+      color: var(--white);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .skill-card-title i { color: var(--gold); font-size: 1rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      padding: 0.25rem 0.75rem;
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 2rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: rgba(201,168,76,0.05);
+      transition: all 0.2s;
+    }
+    .skill-tag:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── Certifications ──────────────────────────────── */
+    #certifications { background: var(--navy); }
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+    .cert-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      padding: 1.3rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: border-color 0.3s;
+    }
+    .cert-card:hover { border-color: var(--gold); }
+    .cert-icon {
+      width: 40px; height: 40px;
+      background: var(--gold-glow);
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .cert-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.4;
+    }
+    .cert-issuer {
+      font-size: 0.75rem;
+      color: var(--gold);
+      margin-top: 0.2rem;
+    }
+
+    /* ── Education ───────────────────────────────────── */
+    #education { background: var(--navy-mid); }
+    .edu-grid { display: flex; flex-direction: column; gap: 1.2rem; }
+    .edu-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.6rem;
+      padding: 1.4rem 1.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      transition: border-color 0.3s;
+    }
+    .edu-card:hover { border-color: var(--gold); }
+    .edu-degree {
+      font-weight: 600;
+      color: var(--white);
+      font-size: 0.95rem;
+    }
+    .edu-school {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 0.2rem;
+    }
+    .edu-year {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.75rem;
+      border-radius: 2rem;
+    }
+
+    /* ── Contact ─────────────────────────────────────── */
+    #contact { background: var(--navy); }
+    .contact-wrapper {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .contact-wrapper .section-divider { margin: 0 auto 2.5rem; }
+    .contact-intro {
+      color: var(--muted);
+      font-size: 0.97rem;
+      margin-bottom: 2.5rem;
+    }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 0.4rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    .contact-link i { color: var(--gold); }
+    .contact-link:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-glow);
+    }
+    .open-to-work {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.4rem;
+      background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.3);
+      border-radius: 2rem;
+      color: #4ade80;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+    .open-to-work::before {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      animation: pulse-green 2s infinite;
+    }
+
+    /* ── Footer ──────────────────────────────────────── */
+    footer {
+      background: var(--navy-mid);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    /* ── Animations ──────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse-green {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    /* ── Responsive ──────────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; }
+      .nav-links a { font-size: 0.75rem; }
+      #hero { padding: 7rem 1.5rem 3rem; }
+      .hero-stats { gap: 2rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .section-pad { padding: 4rem 0; }
+      .container { padding: 0 1.2rem; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+      .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────────────────────── -->
+<nav>
+  <a href="#hero" class="nav-logo">NC</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="grid-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">📍 Dubai, UAE &nbsp;·&nbsp; Open to EMEA &amp; Global Roles</div>
+    <h1 class="hero-name">Naresh<br/><span>Chandani</span></h1>
+    <p class="hero-tagline">
+      Customer Success Engineer &amp; Technical Account Manager with 14+ years of enterprise telecom and cloud expertise across the UAE and EMEA.
+    </p>
+    <div class="hero-ctas">
+      <a href="https://www.linkedin.com/in/naresh-chandani-a2a8a517" target="_blank" class="btn-primary">
+        <i class="fab fa-linkedin"></i> Connect on LinkedIn
+      </a>
+      <a href="mailto:naresh_chandani99@rediffmail.com" class="btn-outline">
+        <i class="fas fa-envelope"></i> Get in Touch
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number">14+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">13+</span>
+        <span class="stat-label">Years at Ericsson</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">EMEA</span>
+        <span class="stat-label">Regional Reach</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">MBA</span>
+        <span class="stat-label">SP Jain Global</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ────────────────────────────────────────────── -->
+<section id="about">
+  <div class="container section-pad">
+    <span class="section-label">Who I Am</span>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I am a telecom and technology professional with <strong>14+ years of enterprise customer success experience</strong> — managing complex technical environments and driving measurable outcomes for operators across the UAE and EMEA region.
+        </p>
+        <p>
+          At <strong>Ericsson</strong>, I sit at the intersection of technology and customer success: ensuring operators achieve their network KPIs, leading cross-functional delivery teams, and building long-term C-level relationships with key stakeholders.
+        </p>
+        <p>
+          My background bridges <strong>deep telecom engineering (OSS/BSS, SaaS, IaaS)</strong> with the commercial mindset of my <strong>Executive MBA from SP Jain School of Global Management</strong>. I actively apply AI tools in my workflows and hold Google Cloud certifications in Security and Network Architecture.
+        </p>
+        <p>
+          I am open to roles in <strong>Customer Success Engineering, Technical Account Management, and Technical Sales</strong> where I can help enterprise clients unlock maximum value from their technology platforms.
+        </p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-card">
+          <div class="highlight-icon"><i class="fas fa-users"></i></div>
+          <div class="highlight-text">
+            <strong>Customer Advocacy</strong>
+            <span>Primary technical point of contact for enterprise telecom operators at C-level</span>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon"><i class="fas fa-cloud"></i></div>
+          <div class="highlight-text">
+            <strong>Cloud & SaaS Platforms</strong>
+            <span>Hands-on experience with Google Cloud, SaaS, IaaS, and PaaS environments</span>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="highlight-text">
+            <strong>Business Reviews</strong>
+            <span>Preparing and leading Monthly & Quarterly Business Reviews with senior stakeholders</span>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon"><i class="fas fa-shield-halved"></i></div>
+          <div class="highlight-text">
+            <strong>Security & Compliance</strong>
+            <span>Remediating network security vulnerabilities in coordination with enterprise security teams</span>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="highlight-text">
+            <strong>Executive MBA</strong>
+            <span>SP Jain School of Global Management — Operations, 2021</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE ───────────────────────────────────────── -->
+<section id="experience">
+  <div class="container section-pad">
+    <span class="section-label">Career Journey</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-divider"></div>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-company">Ericsson</span>
+          <span class="timeline-period">May 2017 – Present · Dubai, UAE</span>
+        </div>
+        <div class="timeline-role">Customer Network Support Engineer</div>
+        <ul class="timeline-bullets">
+          <li>Deliver end-to-end technical support and product adoption guidance, aligning with pre-sales, post-sales, and renewal processes.</li>
+          <li>Conduct regular IT and network operations environment analysis, providing data-driven recommendations to maximise solution value and KPI achievement.</li>
+          <li>Act as primary customer advocate — understanding goals and use cases, then recommending configuration changes, feature adoption, and process improvements.</li>
+          <li>Prepare and facilitate Monthly and Quarterly Business Reviews with enterprise customers and C-level stakeholders.</li>
+          <li>Collaborate with cross-functional engineering, product, and sales teams to surface feedback and evolve best practices in technical delivery.</li>
+          <li>Support Key Account Managers in identifying upsell opportunities and generating enterprise leads for account growth and renewal.</li>
+          <li>Resolve security vulnerabilities flagged by customer security teams, coordinating across technical and operations stakeholders.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-company">Ericsson</span>
+          <span class="timeline-period">April 2013 – May 2017 · Bangalore, India</span>
+        </div>
+        <div class="timeline-role">Senior Solutions Integrator</div>
+        <ul class="timeline-bullets">
+          <li>Led end-to-end network integration projects in collaboration with network architects, delivering complex solutions on time.</li>
+          <li>Diagnosed and resolved critical integration issues, maintaining thorough technical documentation for future reference.</li>
+          <li>Mentored and trained junior engineers on integration processes and troubleshooting best practices.</li>
+          <li>Delivered project handover to customer operations in Egypt, ensuring smooth transition and knowledge transfer.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-company">Verse Innovations Pvt. Ltd.</span>
+          <span class="timeline-period">Nov 2010 – Mar 2013 · Bangalore, India</span>
+        </div>
+        <div class="timeline-role">Senior Operations Engineer</div>
+        <ul class="timeline-bullets">
+          <li>Monitored VAS service performance and availability, proactively identifying and resolving incidents to minimise downtime.</li>
+          <li>Deployed and configured VAS services across African markets, ensuring seamless integration with core network infrastructure.</li>
+          <li>Conducted root cause analysis on critical incidents, implementing fixes that improved service reliability.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-company">July Systems</span>
+          <span class="timeline-period">Mar 2010 – Nov 2010 · Bengaluru, India</span>
+        </div>
+        <div class="timeline-role">Network Operation Engineer</div>
+        <ul class="timeline-bullets">
+          <li>Monitored server load and network systems, escalating and resolving issues to maintain service availability.</li>
+          <li>Categorised and tracked incidents with accurate records, supporting timely resolution and audit readiness.</li>
+          <li>Collaborated with IT teams to troubleshoot network issues and produced regular performance reports.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ────────────────────────────────────────────── -->
+<section id="skills">
+  <div class="container section-pad">
+    <span class="section-label">What I Bring</span>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-divider"></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-title"><i class="fas fa-handshake"></i> Customer Success</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Customer Advocacy</span>
+          <span class="skill-tag">Product Adoption</span>
+          <span class="skill-tag">QBR / MBR</span>
+          <span class="skill-tag">Renewal Management</span>
+          <span class="skill-tag">Stakeholder Engagement</span>
+          <span class="skill-tag">C-Level Relations</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title"><i class="fas fa-network-wired"></i> Telecom Domain</div>
+        <div class="skill-tags">
+          <span class="skill-tag">OSS / BSS</span>
+          <span class="skill-tag">RAN & Core Network</span>
+          <span class="skill-tag">4G / 5G</span>
+          <span class="skill-tag">VAS Services</span>
+          <span class="skill-tag">Network Performance</span>
+          <span class="skill-tag">SLA Management</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title"><i class="fas fa-cloud"></i> Cloud & Platforms</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Google Cloud</span>
+          <span class="skill-tag">SaaS</span>
+          <span class="skill-tag">IaaS</span>
+          <span class="skill-tag">PaaS</span>
+          <span class="skill-tag">Cloud Security</span>
+          <span class="skill-tag">Load Balancing</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title"><i class="fas fa-briefcase"></i> Technical Sales</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Pre-Sales Support</span>
+          <span class="skill-tag">Post-Sales Support</span>
+          <span class="skill-tag">Lead Generation</span>
+          <span class="skill-tag">Upsell Identification</span>
+          <span class="skill-tag">Solution Positioning</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title"><i class="fas fa-shield-halved"></i> Security</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Vulnerability Remediation</span>
+          <span class="skill-tag">Cloud Security</span>
+          <span class="skill-tag">Network Security</span>
+          <span class="skill-tag">Secure Architecture</span>
+          <span class="skill-tag">Compliance</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title"><i class="fas fa-robot"></i> AI & Analytics</div>
+        <div class="skill-tags">
+          <span class="skill-tag">AI-Assisted Workflows</span>
+          <span class="skill-tag">Data Analysis</span>
+          <span class="skill-tag">KPI Reporting</span>
+          <span class="skill-tag">Root Cause Analysis</span>
+          <span class="skill-tag">Performance Monitoring</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CERTIFICATIONS ───────────────────────────────────── -->
+<section id="certifications">
+  <div class="container section-pad">
+    <span class="section-label">Credentials</span>
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-divider"></div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon"><i class="fab fa-google"></i></div>
+        <div>
+          <div class="cert-name">Implement Cloud Security Fundamentals on Google Cloud</div>
+          <div class="cert-issuer">Google Cloud Skill Badge</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="fab fa-google"></i></div>
+        <div>
+          <div class="cert-name">Build a Secure Google Cloud Network</div>
+          <div class="cert-issuer">Google Cloud Skill Badge</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="fab fa-google"></i></div>
+        <div>
+          <div class="cert-name">Implement Load Balancing on Compute Engine</div>
+          <div class="cert-issuer">Google Cloud Skill Badge</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="fas fa-award"></i></div>
+        <div>
+          <div class="cert-name">SET2WIN Sales Foundation — Customer Support Badge</div>
+          <div class="cert-issuer">Issued 2021</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon"><i class="fas fa-book-open"></i></div>
+        <div>
+          <div class="cert-name">Datadog Learning Path — Infrastructure, Logs & APM</div>
+          <div class="cert-issuer">In Progress · learn.datadoghq.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── EDUCATION ────────────────────────────────────────── -->
+<section id="education">
+  <div class="container section-pad">
+    <span class="section-label">Academic Background</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-divider"></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">Executive MBA — Operations</div>
+          <div class="edu-school">S.P. Jain School of Global Management · Dubai / Sydney / Singapore</div>
+        </div>
+        <span class="edu-year">2019 – 2021</span>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-degree">Bachelor of Engineering — Electronics &amp; Instrumentation</div>
+          <div class="edu-school">Rajiv Gandhi Prodyogiki Vishwavidyalaya (RGPV) · Bhopal, India</div>
+        </div>
+        <span class="edu-year">2005 – 2009</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ──────────────────────────────────────────── -->
+<section id="contact">
+  <div class="container section-pad">
+    <div class="contact-wrapper">
+      <span class="section-label">Let's Connect</span>
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="section-divider"></div>
+      <p class="contact-intro">
+        I am actively exploring roles in <strong>Customer Success Engineering, Technical Account Management,</strong> and <strong>Technical Sales</strong> across the UAE, UK, Netherlands, Sweden, and EMEA. Feel free to reach out.
+      </p>
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/naresh-chandani-a2a8a517" target="_blank" class="contact-link">
+          <i class="fab fa-linkedin"></i> LinkedIn
+        </a>
+        <a href="mailto:naresh_chandani99@rediffmail.com" class="contact-link">
+          <i class="fas fa-envelope"></i> Email Me
+        </a>
+        <a href="tel:+971564015797" class="contact-link">
+          <i class="fas fa-phone"></i> +971 56 401 5797
+        </a>
+      </div>
+      <div class="open-to-work">Open to New Opportunities</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ───────────────────────────────────────────── -->
+<footer>
+  <p>© 2026 Naresh Chandani · Dubai, UAE · Built with GitHub Pages</p>
+</footer>
+
+<!-- ── SCROLL ANIMATION JS ──────────────────────────────── -->
+<script>
+  // Animate timeline items on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+
+  // Active nav highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--gold)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
